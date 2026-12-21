@@ -1,0 +1,31 @@
+# OS & editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Office lock/temp files
+~$*.docx
+~$*.xlsx
+~$*.xlsm
+*.tmp
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# VM artifacts (safety guard when working on Linux/Windows VMs)
+*.vmdk
+*.vmem
+*.vmss
+*.vmsn
+*.nvram
+*.vmx
+*.qcow2
+*.vdi
+*.iso
+
+# Large reference textbook & redundant archive
+bao-cao/mau-trinh-bay/GT Tin Dai Cuong.pdf
+handoff-antigravity-macro.zip

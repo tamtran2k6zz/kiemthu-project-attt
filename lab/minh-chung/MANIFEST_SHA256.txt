@@ -1,0 +1,46 @@
+﻿========================================================================
+BIÊN BẢN NIÊM PHONG MÃ BĂM SHA-256 — RUN_20261219_02 (ĐÃ THỰC NGHIỆM VM)
+========================================================================
+Thời điểm niêm phong (UTC+7): 2026-12-19 18:47:15 +07:00
+Đề tài                      : Mã độc Macro (Đinh Gia Bảo - dtc245220019; Trần Đặng Công Tâm - dtc245220005)
+Hypervisor / Máy ảo         : VMware Workstation / Windows 10 x64 (Windows 10 Pro 22H2, Build 19045.2965)
+Ứng dụng Office             : Microsoft Office 16.0.20326.20318 (O365HomePremRetail, x86)
+Trạng thái Defender (U1)    : RealTimeProtectionEnabled=True | Signature=1.463.651.0 (cập nhật 2026-12-07 15:01:41)
+Cô lập VM trước T0/T1/K1    : Ethernet0=Disabled / Not Present, SharedFolders disabled, SNAP_ISOLATED_CLEAN
+Chính sách VBA giữ nguyên   : VBAWarnings=2 (Disable with notification), AccessVBOM=0
+
+------------------------------------------------------------------------
+TỔNG HỢP TRẠNG THÁI CÁC CA THỰC NGHIỆM
+------------------------------------------------------------------------
+- E1, S1 : ĐẠT kiểm tra trình duyệt ngoại tuyến (0 yêu cầu mạng ngoài)
+- U1     : ĐẠT trên VM chuẩn bị (EV_U1_01_DEFENDER_PATCH_STATUS.png)
+- ISO    : ĐẠT cô lập VM & lưu snapshot sạch SNAP_ISOLATED_CLEAN (EV_ISO_02_VM_ISOLATED_POLICY.png)
+- T0     : ĐẠT trên VM cô lập — macro-control.xlsx mở bình thường, B2 trống, Procmon 0 tham chiếu VBE7
+- T1     : ĐẠT trên VM cô lập — macro-demo.xlsm bị thanh cảnh báo chặn (Macros have been disabled), B2 trống, Procmon 1,029 sự kiện lọc
+- T2     : Chưa thực nghiệm — thiếu chữ ký VBA được phê duyệt (dừng thử ký, không hạ bảo mật)
+- K1     : ĐẠT trên VM cô lập — mật khẩu sai bị Word từ chối (EV_K1_06A), mật khẩu đúng giải mã dữ liệu giả (EV_K1_06B)
+- M3.1   : ĐẠT diễn tập khôi phục VM về SNAP_ISOLATED_CLEAN (EV_M3_07A, EV_M3_07B, M3_recovery_verify.txt)
+
+------------------------------------------------------------------------
+MÃ BĂM SHA-256 TOÀN BỘ TỆP MẪU, ẢNH MINH CHỨNG VÀ NHẬT KÝ PROCMON
+------------------------------------------------------------------------
+0BF8571C02CA110CBF024D9AEF0D22C0C69BF9BF317B9C32DD1EF290A0F579C5  lab/mau/macro-control.xlsx
+A36DA8F363366F4C8820B0A9EECC717C2619573C646E4ED6BA5BDF1F971D8132  lab/mau/macro-demo.xlsm
+20A8919E7A1DCDD59B77298C9631C5B9646894CEB9CA45306E6A1AAE6BDC934F  lab/mau/tai-lieu-gia-lap-k1.docx
+2A4D58BCED8D27F0DF6A553A7206E88D2007F65D5ADA47075FA934B2A6BB5239  lab/minh-chung/EV_ISO_02_VM_ISOLATED_POLICY.png
+7A4C626E7392E446949FF5A1BACAB6E1E7472C68BF45A499337224EFE55B52A0  lab/minh-chung/EV_K1_06A_WRONG_PASSWORD_DENIED.png
+251953B28B91DB0732127D93031812358F2686E0FD297711AB521968190B242C  lab/minh-chung/EV_K1_06B_CORRECT_PASSWORD_DECRYPTED.png
+30D142E3D182DB9D416F980383FC105F44B69DD5905100AB00626158E212CE75  lab/minh-chung/EV_M3_07A_PRE_RECOVERY.png
+BA60ADEF62A4580D4BC6C33B35201B70F74C35016F99CA08517A9C45D24946E2  lab/minh-chung/EV_M3_07B_POST_RECOVERY_VERIFIED.png
+ABE1434698928C0490F6C3DB15BEE35D0955A077E332DF5AB8778C3CEA651A21  lab/minh-chung/EV_PROCMON_T1_EXCEL_TRACE.png
+CA8AF4357E7E85F74082F1BA6824519D65041B9BA91E4DEC3064BADA63C519F9  lab/minh-chung/EV_T0_03_XLSX_CONTROL_EMPTY_B2.png
+C24A7D7FEECC0555C3D0DBAD947961C5EBA04CF2FB3894D5A2899C97C788E23B  lab/minh-chung/EV_T1_04_POLICY_BLOCKED_EMPTY_B2.png
+AC51A36F0FB2D05F5BA1E97C4881167339A3E3FF6D65B8DF827A843F0830CF5A  lab/minh-chung/EV_U1_01_DEFENDER_PATCH_STATUS.png
+B1C3F4D2BED920C5B40D7FD2ADF99737696D5F191EA4397DFFDEB5E0A7628E04  lab/minh-chung/logs/M3_recovery_verify.txt
+334E412D9D02FB841C05F8F9453C4153D65ED660CA9C15DCBA320193184DF1B2  lab/minh-chung/logs/T0_procmon_excel.csv
+E46A4C83170D05478354DE6F569F2A5FF1D38E7A589FB0D1BE5B336DA137A8DA  lab/minh-chung/logs/T0_procmon_summary.txt
+1D50B3E684B4B67D1A906F86E6CBBF6D497343AD59707A036F5340A2A334565C  lab/minh-chung/logs/T1_procmon_excel.csv
+160CE8AA6B9096062D937FE7B8A3674930C6FF43C45DE952B8E3C453185D40AE  lab/minh-chung/logs/T1_procmon_summary.txt
+7BE56DD1F7E2B338F6AFA760CDFACF0FBFC5683A807A38ED5DDF2CF8E1981BCF  lab/minh-chung-demo/E1-demo.png
+2345B6FD0A31C9ED377CD16D0CDD8410CB40E6414F3400E588AE2E46FAF979DF  lab/minh-chung-demo/S1-demo.png
+========================================================================

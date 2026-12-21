@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mô phỏng Ngoại tuyến Phòng vệ Macro Office — Kiểm thử An toàn Thông tin</title>
+  <style>
+    :root {
+      --navy-950: #06182c;
+      --navy-900: #0a2540;
+      --navy-800: #10355b;
+      --navy-700: #184a7c;
+      --teal-800: #0f5e59;
+      --teal-700: #0d7a73;
+      --teal-600: #0d9488;
+      --teal-500: #14b8a6;
+      --teal-100: #ccfbf1;
+      --teal-50: #f0fdfa;
+      --surface-bg: #f3f7fa;
+      --card-bg: #ffffff;
+      --ink-900: #0b1f33;
+      --ink-700: #274059;
+      --ink-600: #3d5873;
+      --border-subtle: #c5d6e6;
+      --border-strong: #184a7c;
+      --sim-bg: #e6f7f5;
+      --sim-border: #0d7a73;
+      --exp-bg: #eef4fb;
+      --exp-border: #184a7c;
+      --obs-bg: #fff8eb;
+      --obs-border: #8a5300;
+      --obs-ink: #5c3700;
+      --focus-ring: #ff9800;
+      --radius-md: 10px;
+      --radius-sm: 6px;
+      --shadow-card: 0 4px 14px rgba(10, 37, 64, 0.08);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.55;
+      color: var(--ink-900);
+      background-color: var(--surface-bg);
+    }
+
+    .skip-link {
+      position: absolute;
+      top: -100px;
+      left: 1rem;
+      z-index: 1000;
+      padding: 0.65rem 1.1rem;
+      background-color: var(--navy-950);
+      color: #ffffff;
+      font-weight: 700;
+      text-decoration: none;
+      border: 3px solid var(--teal-500);
+      border-radius: var(--radius-sm);
+    }
+
+    .skip-link:focus {
+      top: 0.75rem;
+    }
+
+    a:focus-visible,
+    summary:focus-visible,
+    section:focus-visible {
+      outline: 3px solid var(--focus-ring);
+      outline-offset: 3px;
+    }
+
+    header.deck-header {
+      background: linear-gradient(135deg, var(--navy-950) 0%, var(--navy-900) 58%, var(--teal-800) 100%);
+      color: #ffffff;
+      padding: 1.5rem 1.75rem 1.25rem;
+      border-bottom: 4px solid var(--teal-500);
+    }
+
+    .header-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+    }
+
+    .top-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      align-items: center;
+      margin-bottom: 0.75rem;
+    }
+
+    .badge-offline {
+      display: inline-block;
+      padding: 0.28rem 0.75rem;
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      background-color: var(--teal-100);
+      color: var(--navy-950);
+      border: 2px solid #ffffff;
+      border-radius: 999px;
+    }
+
+    .badge-meta {
+      display: inline-block;
+      padding: 0.26rem 0.7rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      background-color: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: 1px solid rgba(204, 251, 241, 0.55);
+      border-radius: 999px;
+    }
+
+    h1 {
+      margin: 0 0 0.45rem;
+      font-size: clamp(1.45rem, 2.3vw, 2.05rem);
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+
+    .subtitle {
+      margin: 0;
+      max-width: 980px;
+      font-size: clamp(0.95rem, 1.15vw, 1.08rem);
+      color: var(--teal-100);
+    }
+
+    nav.anchor-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: var(--navy-900);
+      border-bottom: 2px solid var(--teal-600);
+      padding: 0.55rem 1.75rem;
+    }
+
+    .nav-list {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      align-items: center;
+    }
+
+    .nav-list a {
+      display: inline-block;
+      padding: 0.4rem 0.85rem;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+      background-color: var(--navy-800);
+      border: 1px solid var(--teal-500);
+      border-radius: var(--radius-sm);
+    }
+
+    .nav-list a:hover {
+      background-color: var(--teal-700);
+    }
+
+    main {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 1.35rem 1.75rem 2.5rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.4rem;
+    }
+
+    .epistemic-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.9rem;
+    }
+
+    .epistemic-box {
+      padding: 0.9rem 1rem;
+      border-radius: var(--radius-md);
+      border-left: 6px solid;
+      box-shadow: var(--shadow-card);
+    }
+
+    .epistemic-box h2 {
+      margin: 0 0 0.3rem;
+      font-size: 0.98rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .epistemic-box p {
+      margin: 0;
+      font-size: 0.92rem;
+    }
+
+    .state-sim {
+      background-color: var(--sim-bg);
+      border-color: var(--sim-border);
+      border-top: 1px solid var(--sim-border);
+      border-right: 1px solid var(--sim-border);
+      border-bottom: 1px solid var(--sim-border);
+    }
+
+    .state-exp {
+      background-color: var(--exp-bg);
+      border-color: var(--exp-border);
+      border-top: 1px solid var(--exp-border);
+      border-right: 1px solid var(--exp-border);
+      border-bottom: 1px solid var(--exp-border);
+    }
+
+    .state-obs {
+      background-color: var(--obs-bg);
+      border-color: var(--obs-border);
+      border-top: 1px solid var(--obs-border);
+      border-right: 1px solid var(--obs-border);
+      border-bottom: 1px solid var(--obs-border);
+      color: var(--obs-ink);
+    }
+
+    section.slide-panel {
+      background-color: var(--card-bg);
+      border: 2px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1.25rem 1.35rem;
+      box-shadow: var(--shadow-card);
+      scroll-margin-top: 4.2rem;
+    }
+
+    section.slide-panel:target {
+      border-color: var(--teal-600);
+      box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.25), var(--shadow-card);
+    }
+
+    .panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem;
+      padding-bottom: 0.75rem;
+      margin-bottom: 1rem;
+      border-bottom: 2px solid var(--surface-bg);
+    }
+
+    .panel-head h2 {
+      margin: 0;
+      font-size: clamp(1.2rem, 1.6vw, 1.45rem);
+      color: var(--navy-900);
+    }
+
+    .tag-pill {
+      display: inline-block;
+      padding: 0.22rem 0.65rem;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #ffffff;
+      background-color: var(--teal-800);
+      border: 1px solid var(--navy-900);
+      border-radius: var(--radius-sm);
+    }
+
+    .grid-two {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.15rem;
+      align-items: start;
+    }
+
+    .grid-four {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.85rem;
+    }
+
+    .mini-card {
+      background-color: var(--surface-bg);
+      border: 1px solid var(--border-subtle);
+      border-top: 4px solid var(--navy-800);
+      border-radius: var(--radius-sm);
+      padding: 0.85rem 0.95rem;
+    }
+
+    .mini-card.teal-top {
+      border-top-color: var(--teal-600);
+    }
+
+    .mini-card h3 {
+      margin: 0 0 0.4rem;
+      font-size: 1rem;
+      color: var(--navy-900);
+    }
+
+    .mini-card p,
+    .mini-card ul {
+      margin: 0;
+      font-size: 0.91rem;
+      color: var(--ink-700);
+    }
+
+    .mini-card ul {
+      padding-left: 1.15rem;
+    }
+
+    /* Giao diện mô hình gốc riêng cho Email và Mạng xã hội */
+    .mockup-frame {
+      border: 2px solid var(--navy-800);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background-color: #ffffff;
+    }
+
+    .mockup-topbar {
+      background-color: var(--navy-900);
+      color: #ffffff;
+      padding: 0.6rem 0.95rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .mockup-title {
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .mockup-label {
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 0.18rem 0.55rem;
+      background-color: var(--teal-100);
+      color: var(--navy-950);
+      border-radius: 4px;
+      letter-spacing: 0.04em;
+    }
+
+    .mail-meta-grid {
+      display: grid;
+      grid-template-columns: 8.5rem 1fr;
+      gap: 0.35rem 0.75rem;
+      padding: 0.85rem 0.95rem;
+      background-color: var(--surface-bg);
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 0.89rem;
+    }
+
+    .mail-meta-key {
+      font-weight: 700;
+      color: var(--navy-800);
+    }
+
+    .mail-meta-val {
+      color: var(--ink-900);
+    }
+
+    .mockup-body {
+      padding: 0.95rem;
+      font-size: 0.92rem;
+      color: var(--ink-700);
+    }
+
+    .mockup-body p {
+      margin: 0 0 0.75rem;
+    }
+
+    .plain-attachment-box {
+      margin-top: 0.5rem;
+      padding: 0.7rem 0.85rem;
+      background-color: var(--teal-50);
+      border: 1px dashed var(--teal-700);
+      border-radius: var(--radius-sm);
+      color: var(--navy-950);
+      font-size: 0.89rem;
+    }
+
+    .plain-attachment-title {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 0.2rem;
+      color: var(--teal-800);
+    }
+
+    .social-layout {
+      display: grid;
+      grid-template-columns: 11.5rem 1fr;
+      min-height: 230px;
+    }
+
+    .social-sidebar {
+      background-color: var(--surface-bg);
+      border-right: 1px solid var(--border-subtle);
+      padding: 0.85rem;
+      font-size: 0.85rem;
+    }
+
+    .social-channel-item {
+      padding: 0.4rem 0.55rem;
+      margin-bottom: 0.35rem;
+      border-radius: 4px;
+      color: var(--ink-700);
+      border: 1px solid transparent;
+    }
+
+    .social-channel-item.active {
+      background-color: var(--teal-50);
+      border-color: var(--teal-700);
+      color: var(--navy-950);
+      font-weight: 700;
+    }
+
+    .social-feed {
+      padding: 0.9rem;
+      display: grid;
+      gap: 0.7rem;
+    }
+
+    .social-post {
+      border: 1px solid var(--border-subtle);
+      border-left: 4px solid var(--teal-600);
+      border-radius: var(--radius-sm);
+      padding: 0.75rem 0.85rem;
+      background-color: #ffffff;
+      font-size: 0.9rem;
+    }
+
+    .social-post-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.4rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--navy-800);
+      margin-bottom: 0.4rem;
+    }
+
+    .office-guard-banner {
+      margin-top: 0.75rem;
+      padding: 0.65rem 0.85rem;
+      background-color: #eef4fb;
+      border-left: 5px solid var(--navy-700);
+      border-radius: 4px;
+      font-size: 0.87rem;
+      color: var(--navy-950);
+    }
+
+    /* Native details / summary */
+    .analysis-stack {
+      display: grid;
+      gap: 0.6rem;
+    }
+
+    details.concept-detail {
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      background-color: var(--surface-bg);
+      overflow: hidden;
+    }
+
+    details.concept-detail[open] {
+      border-color: var(--teal-700);
+      background-color: #ffffff;
+    }
+
+    details.concept-detail summary {
+      cursor: pointer;
+      padding: 0.68rem 0.9rem;
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: var(--navy-900);
+      background-color: var(--surface-bg);
+      list-style-position: inside;
+    }
+
+    details.concept-detail[open] summary {
+      background-color: var(--teal-50);
+      border-bottom: 1px solid var(--border-subtle);
+      color: var(--navy-950);
+    }
+
+    .detail-content {
+      padding: 0.75rem 0.95rem;
+      font-size: 0.91rem;
+      color: var(--ink-700);
+    }
+
+    .detail-content p {
+      margin: 0 0 0.5rem;
+    }
+
+    .detail-content p:last-child {
+      margin-bottom: 0;
+    }
+
+    .detail-content ul {
+      margin: 0;
+      padding-left: 1.2rem;
+    }
+
+    /* Bảng ma trận kiểm thử VM */
+    .table-wrap {
+      min-width: 0;
+      overflow-x: auto;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+    }
+
+    table.lab-matrix {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.89rem;
+      background-color: #ffffff;
+    }
+
+    table.lab-matrix th,
+    table.lab-matrix td {
+      padding: 0.65rem 0.75rem;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    table.lab-matrix thead th {
+      background-color: var(--navy-900);
+      color: #ffffff;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    table.lab-matrix tbody tr:nth-child(even) {
+      background-color: var(--surface-bg);
+    }
+
+    .code-token {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 0.86em;
+      font-weight: 700;
+      padding: 0.1rem 0.38rem;
+      background-color: var(--surface-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: 4px;
+      color: var(--navy-900);
+    }
+
+    .status-pending {
+      display: inline-block;
+      padding: 0.15rem 0.5rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background-color: var(--obs-bg);
+      color: var(--obs-ink);
+      border: 1px solid var(--obs-border);
+      border-radius: 4px;
+    }
+
+    .rule-callout {
+      margin-top: 0.9rem;
+      padding: 0.85rem 1rem;
+      background-color: var(--teal-50);
+      border: 2px solid var(--teal-700);
+      border-radius: var(--radius-sm);
+      font-size: 0.92rem;
+      color: var(--navy-950);
+    }
+
+    footer.deck-footer {
+      max-width: 1360px;
+      margin: 0 auto 2rem;
+      padding: 0.9rem 1.75rem;
+      font-size: 0.86rem;
+      color: var(--ink-600);
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    /* Responsive cho màn hình nhỏ & máy tính bảng */
+    @media (max-width: 1024px) {
+      .grid-four {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .grid-two,
+      .epistemic-strip {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 680px) {
+      nav.anchor-bar {
+        position: static;
+      }
+
+      section.slide-panel {
+        scroll-margin-top: 1rem;
+      }
+
+      header.deck-header,
+      nav.anchor-bar,
+      main,
+      footer.deck-footer {
+        padding-left: 1rem;
+        padding-right: 1rem;
+      }
+      .grid-four,
+      .social-layout,
+      .mail-meta-grid {
+        grid-template-columns: 1fr;
+      }
+      .social-sidebar {
+        border-right: none;
+        border-bottom: 1px solid var(--border-subtle);
+      }
+    }
+
+    /* Chế độ tương phản cao */
+    @media (prefers-contrast: more) {
+      :root {
+        --surface-bg: #ffffff;
+        --border-subtle: #000000;
+        --ink-700: #000000;
+        --ink-600: #000000;
+      }
+      section.slide-panel,
+      .mini-card,
+      .mockup-frame,
+      details.concept-detail,
+      .epistemic-box,
+      table.lab-matrix th,
+      table.lab-matrix td {
+        border-color: #000000 !important;
+        box-shadow: none !important;
+      }
+      .badge-offline,
+      .mockup-label {
+        background-color: #ffffff;
+        color: #000000;
+        border: 2px solid #000000;
+      }
+      .nav-list a {
+        border-width: 2px;
+      }
+    }
+
+    @media (forced-colors: active) {
+      section.slide-panel,
+      .mockup-frame,
+      .epistemic-box,
+      details.concept-detail {
+        border: 2px solid CanvasText;
+      }
+    }
+
+    /* Định dạng in ấn báo cáo học thuật */
+    @media print {
+      body {
+        background-color: #ffffff;
+        color: #000000;
+        font-size: 11pt;
+      }
+      .skip-link,
+      nav.anchor-bar {
+        display: none !important;
+      }
+      header.deck-header {
+        background: #ffffff !important;
+        color: #000000 !important;
+        border-bottom: 2px solid #000000;
+        padding: 0 0 0.75rem;
+      }
+      .subtitle,
+      .badge-meta {
+        color: #000000 !important;
+        border-color: #000000 !important;
+      }
+      main {
+        padding: 0.75rem 0;
+        max-width: 100%;
+      }
+      section.slide-panel,
+      .epistemic-box,
+      .mockup-frame,
+      .mini-card {
+        box-shadow: none !important;
+        border: 1px solid #000000 !important;
+        break-inside: avoid;
+      }
+      table.lab-matrix thead th {
+        background-color: #e6eef5 !important;
+        color: #000000 !important;
+        border: 1px solid #000000;
+      }
+      table.lab-matrix td {
+        border: 1px solid #000000;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#noi-dung-chinh">Chuyển thẳng đến nội dung chính</a>
+
+  <header class="deck-header">
+    <div class="header-inner">
+      <div class="top-badges">
+        <span class="badge-offline">MÔ PHỎNG NGOẠI TUYẾN</span>
+        <span class="badge-meta">Học phần: Kiểm thử An toàn Thông tin</span>
+        <span class="badge-meta">Phạm vi: Học thuật &amp; Phòng vệ</span>
+      </div>
+      <h1>Phân tích Phòng vệ Rủi ro Macro Office trên Kênh Thư điện tử và Mạng xã hội</h1>
+      <p class="subtitle">
+        Khung đối chiếu lý thuyết VBA, cơ chế kiểm soát Trust Center và thiết kế kiểm thử máy ảo cô lập — tách bạch nghiêm ngặt giữa tình huống mô phỏng, kết quả dự kiến và quan sát thực tế.
+      </p>
+    </div>
+  </header>
+
+  <nav class="anchor-bar" aria-label="Điều hướng các phần trình chiếu">
+    <ul class="nav-list">
+      <li><a href="#boi-canh">1. Lý thuyết &amp; Bối cảnh</a></li>
+      <li><a href="#email">2. Mô hình Email (#email)</a></li>
+      <li><a href="#mxh">3. Mô hình Mạng xã hội (#mxh)</a></li>
+      <li><a href="#ma-tran-vm">4. Thiết kế Ca thử VM</a></li>
+      <li><a href="#ket-luan">5. Kết luận &amp; Nguyên tắc (#ket-luan)</a></li>
+    </ul>
+  </nav>
+
+  <main id="noi-dung-chinh" tabindex="-1">
+    <div class="epistemic-strip" role="region" aria-label="Phân biệt ba tầng nhận thức kiểm thử">
+      <div class="epistemic-box state-sim">
+        <h2>1. Tình huống mô phỏng</h2>
+        <p>Thiết kế kịch bản học thuật ngoại tuyến có gắn nhãn cho kênh thư (<span class="code-token">E1</span>), mạng xã hội (<span class="code-token">S1</span>) và bộ ca kiểm thử phòng vệ (<span class="code-token">T0, T1, T2, U1, K1</span>) trong máy ảo cô lập hoàn toàn.</p>
+      </div>
+      <div class="epistemic-box state-exp">
+        <h2>2. Kết quả dự kiến</h2>
+        <p>Hành vi kỳ vọng theo kiến trúc Office: <span class="code-token">T0</span> mở dữ liệu thuần; <span class="code-token">T1</span> bị chặn theo cấu hình thử; <span class="code-token">T2</span> chỉ cho phép gọi thủ công khi nhà phát hành được phê duyệt và xuất <span class="code-token">MACRO_DEMO_OK</span> tại <span class="code-token">KIEMTHU!B2</span>.</p>
+      </div>
+      <div class="epistemic-box state-obs">
+        <h2>3. Quan sát thật hiện tại</h2>
+        <p><strong>Chưa có ca máy ảo (VM) nào được chạy.</strong> Chưa phát sinh dữ liệu đo đạc hay nhật ký thực thi. Ảnh trong demo chỉ minh họa giao diện. Dữ liệu thực nghiệm trên VM được ghi bằng biên bản riêng.</p>
+      </div>
+    </div>
+
+    <section id="boi-canh" class="slide-panel" aria-labelledby="tieu-de-boi-canh">
+      <div class="panel-head">
+        <h2 id="tieu-de-boi-canh">1. Cơ sở Lý thuyết VBA, Bối cảnh Lịch sử và Tam giác Bảo mật CIA</h2>
+        <span class="tag-pill">Nền tảng Lý thuyết — Handoff Lần 1</span>
+      </div>
+
+      <div class="grid-four">
+        <article class="mini-card">
+          <h3>Bản chất VBA &amp; Định dạng Tệp</h3>
+          <p>Visual Basic for Applications (VBA) phục vụ tự động hóa tác vụ văn phòng hợp lệ. Kiến trúc OpenXML tách rõ định dạng thuần dữ liệu (<span class="code-token">.xlsx</span>, <span class="code-token">.docx</span>) với định dạng có thể chứa dự án macro (<span class="code-token">.xlsm</span>, <span class="code-token">.docm</span>) để hỗ trợ lọc chính sách tại cổng kiểm soát.</p>
+        </article>
+
+        <article class="mini-card teal-top">
+          <h3>Bài học Lịch sử: 1995 &amp; 1999</h3>
+          <ul>
+            <li><strong>WM/Concept (1995):</strong> Cột mốc cho thấy tài liệu văn bản có thể mang logic thực thi ngoài dữ liệu tĩnh, đặt nền móng cho khái niệm ranh giới tin cậy tài liệu.</li>
+            <li><strong>Melissa (1999):</strong> Sự cố gây nghẽn hệ thống thư diện rộng, buộc ngành phần mềm chuyển sang tắt macro mặc định và áp dụng chữ ký số nhà phát hành.</li>
+          </ul>
+        </article>
+
+        <article class="mini-card">
+          <h3>Tác động lên Tam giác CIA</h3>
+          <ul>
+            <li><strong>Bí mật (C):</strong> Nguy cơ lộ thông tin nhạy cảm nếu tài liệu không được mã hóa đúng chuẩn (liên hệ ca <span class="code-token">K1</span>).</li>
+            <li><strong>Toàn vẹn (I):</strong> Sai lệch dữ liệu hoặc cấu hình bảng tính ngoài ý muốn (đối chứng qua ô <span class="code-token">KIEMTHU!B2</span> và chữ ký số ở <span class="code-token">T2</span>).</li>
+            <li><strong>Sẵn sàng (A):</strong> Gián đoạn quy trình nghiệp vụ khi phải phong tỏa kênh trao đổi để xử lý sự cố.</li>
+          </ul>
+        </article>
+
+        <article class="mini-card teal-top">
+          <h3>Hệ sinh thái Phòng vệ Đa lớp</h3>
+          <p>Kết hợp đồng bộ bốn trụ cột kỹ thuật và quản trị: xác minh trình phòng chống mã độc &amp; bản vá hệ thống (<span class="code-token">U1</span>), chính sách Trust Center &amp; chữ ký số (<span class="code-token">T1/T2</span>), mã hóa mật khẩu bảo vệ tài liệu (<span class="code-token">K1</span>), và quy trình ứng phó sự cố chuẩn hóa.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="email" class="slide-panel" aria-labelledby="tieu-de-email">
+      <div class="panel-head">
+        <h2 id="tieu-de-email">2. Mô hình Minh họa Kênh Thư điện tử (Ca thiết kế E1)</h2>
+        <span class="badge-offline">MÔ PHỎNG NGOẠI TUYẾN</span>
+      </div>
+
+      <div class="grid-two">
+        <div class="mockup-frame" role="group" aria-label="Khung minh họa giao diện đọc thư gốc phục vụ học thuật">
+          <div class="mockup-topbar">
+            <span class="mockup-title">Trình xem Thông điệp Thư Học thuật — Khung đối chiếu E1</span>
+            <span class="mockup-label">MÔ PHỎNG NGOẠI TUYẾN</span>
+          </div>
+          <div class="mail-meta-grid">
+            <span class="mail-meta-key">Nguồn gửi giả định:</span>
+            <span class="mail-meta-val">Định danh-Đối-Tác-Mô-Phỏng-01 (Môi trường phòng thí nghiệm đóng, không có thật)</span>
+            <span class="mail-meta-key">Người nhận mô phỏng:</span>
+            <span class="mail-meta-val">Nhóm-Kiểm-Thử-Phòng-Vệ-Nội-Bộ</span>
+            <span class="mail-meta-key">Tiêu đề trung tính:</span>
+            <span class="mail-meta-val">[Mẫu học thuật E1] Hồ sơ biểu mẫu đối chiếu chính sách kiểm soát tệp văn phòng</span>
+            <span class="mail-meta-key">Nhãn vùng nguồn:</span>
+            <span class="mail-meta-val">Luồng ngoài ranh giới nội bộ — Nhãn minh họa tại màn hình demo</span>
+          </div>
+          <div class="mockup-body">
+            <p>
+              <strong>Tình huống minh họa:</strong> Thông điệp này chỉ đại diện cho cấu trúc một thư trao đổi công việc thông thường kèm tệp định dạng hỗ trợ macro nhằm kiểm tra khả năng nhận diện định dạng và phản ứng chính sách của ứng dụng văn phòng.
+            </p>
+            <div class="plain-attachment-box">
+              <span class="plain-attachment-title">Mục tệp đính kèm (chỉ hiển thị chữ thường, không tải hoặc mở tệp):</span>
+              <span>Tên tệp mô phỏng: bieu-mau-doi-chieu-e1.docm | Phân loại: Tài liệu có cấu trúc dự án macro | Trạng thái: Văn bản minh họa tĩnh</span>
+            </div>
+            <div class="office-guard-banner">
+              <strong>Điểm chặn dự kiến khi tiếp nhận trên máy trạm chuẩn:</strong> Office có thể dùng dấu nguồn gốc của tệp và chính sách hiện hành để quyết định mở trong Protected View hoặc chặn macro.
+            </div>
+          </div>
+        </div>
+
+        <div class="analysis-stack">
+          <details class="concept-detail" open>
+            <summary>Dấu hiệu nhận diện ở kênh Thư điện tử</summary>
+            <div class="detail-content">
+              <ul>
+                <li>Sự không tương xứng giữa nhu cầu trao đổi văn bản thuần túy và việc sử dụng phần mở rộng hỗ trợ mã thực thi (<span class="code-token">.docm</span>, <span class="code-token">.xlsm</span>) thay vì định dạng dữ liệu chuẩn (<span class="code-token">.docx</span>, <span class="code-token">.xlsx</span> như ca <span class="code-token">T0</span>).</li>
+                <li>Bối cảnh gửi phát sinh từ luồng ngoài tổ chức hoặc thiếu thông báo nghiệp vụ đã thống nhất từ trước.</li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="concept-detail" open>
+            <summary>Quy trình xác minh ngoài kênh (Out-of-Band Verification)</summary>
+            <div class="detail-content">
+              <p>Người nhận không trả lời trực tiếp trên luồng thư đang cần kiểm chứng. Việc xác nhận mục đích gửi, định dạng tệp và tính xác thực của người gửi phải thực hiện qua kênh liên lạc độc lập đã được xác thực danh tính từ trước (ví dụ: danh bạ điện thoại nội bộ chính thức).</p>
+            </div>
+          </details>
+
+          <details class="concept-detail">
+            <summary>Điểm chặn kỹ thuật của Microsoft Office</summary>
+            <div class="detail-content">
+              <p>Khi có dấu nguồn gốc, Office có thể xét dấu đó cùng phiên bản và chính sách đang áp dụng. <strong>Protected View</strong> và các thiết lập kiểm soát VBA là hai lớp phòng vệ cần xác minh riêng.</p>
+            </div>
+          </details>
+
+          <details class="concept-detail">
+            <summary>Nguy cơ chia sẻ lại dưới góc độ khái niệm quản trị</summary>
+            <div class="detail-content">
+              <p>Về mặt khái niệm rủi ro tổ chức, khi một nhân sự chuyển tiếp (forward) nguyên trạng thư kèm tệp chưa kiểm chứng cho nhóm nội bộ, hành động này vô tình tạo ra <em>hiệu ứng tin cậy bắc cầu</em>: người nhận sau dễ giảm mức cảnh giác vì thấy thư xuất phát từ đồng nghiệp quen thuộc.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="mxh" class="slide-panel" aria-labelledby="tieu-de-mxh">
+      <div class="panel-head">
+        <h2 id="tieu-de-mxh">3. Mô hình Minh họa Kênh Mạng xã hội / Nhắn tin Cộng tác (Ca thiết kế S1)</h2>
+        <span class="badge-offline">MÔ PHỎNG NGOẠI TUYẾN</span>
+      </div>
+
+      <div class="grid-two">
+        <div class="mockup-frame" role="group" aria-label="Khung minh họa giao diện mạng xã hội gốc phục vụ học thuật">
+          <div class="mockup-topbar">
+            <span class="mockup-title">Không gian Cộng tác &amp; Bảng tin Nhóm Học thuật — Khung đối chiếu S1</span>
+            <span class="mockup-label">MÔ PHỎNG NGOẠI TUYẾN</span>
+          </div>
+          <div class="social-layout">
+            <aside class="social-sidebar" aria-label="Danh mục kênh mô phỏng">
+              <div class="social-channel-item">Bảng thông báo chung</div>
+              <div class="social-channel-item active">Nhóm-Trao-Đổi-Tài-Liệu-S1</div>
+              <div class="social-channel-item">Kho quy chuẩn định dạng</div>
+            </aside>
+            <div class="social-feed">
+              <div class="social-post">
+                <div class="social-post-head">
+                  <span>Thành-Viên-Mô-Phỏng-S1 (Hồ sơ giả định)</span>
+                  <span>Trạng thái: Bài đăng tĩnh ngoại tuyến</span>
+                </div>
+                <p style="margin: 0 0 0.6rem;">
+                  <strong>Mô tả tình huống (trung tính):</strong> Minh họa trường hợp tệp bảng tính có định dạng macro được đăng vào luồng thảo luận nhóm nhanh, nơi người dùng thường có thói quen trao đổi tệp tức thời.
+                </p>
+                <div class="plain-attachment-box">
+                  <span class="plain-attachment-title">Thẻ tệp trong luồng tin (chỉ là chữ thường, không có thao tác tải/mở):</span>
+                  <span>Tên tệp mô phỏng: bang-tong-hop-s1.xlsm. Đường dẫn minh họa hiển thị dạng chữ: [tài liệu chia sẻ S1].</span>
+                </div>
+              </div>
+              <div class="office-guard-banner" style="margin-top: 0;">
+                <strong>Điểm chặn dự kiến trên thiết bị đầu cuối:</strong> Dấu nguồn gốc và chính sách Office cần được xác minh trên môi trường thực. Nhóm trò chuyện quen thuộc không xác nhận tài liệu đáng tin cậy.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="analysis-stack">
+          <details class="concept-detail" open>
+            <summary>Dấu hiệu nhận diện ở kênh Mạng xã hội</summary>
+            <div class="detail-content">
+              <ul>
+                <li>Tốc độ hội thoại nhanh dễ làm lu mờ bước kiểm tra phần mở rộng tệp (<span class="code-token">.xlsm</span> so với <span class="code-token">.xlsx</span> thuần dữ liệu).</li>
+                <li>Tệp được chia sẻ thiếu mô tả kỹ thuật rõ ràng về lý do bắt buộc dùng macro, hoặc tài khoản đăng tải có dấu hiệu lệch khỏi vai trò chuyên môn thường ngày.</li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="concept-detail" open>
+            <summary>Quy trình xác minh ngoài kênh (Out-of-Band Verification)</summary>
+            <div class="detail-content">
+              <p>Vì tài khoản mạng xã hội hoặc phiên đăng nhập web có thể bị chiếm quyền, việc hỏi lại ngay trong cùng cửa sổ chat không đảm bảo tính xác thực. Cần xác minh trực tiếp qua giọng nói hoặc hệ thống quản lý công việc nội bộ độc lập trước khi xử lý tệp có thành phần động.</p>
+            </div>
+          </details>
+
+          <details class="concept-detail">
+            <summary>Điểm chặn kỹ thuật của Microsoft Office</summary>
+            <div class="detail-content">
+              <p>Khi tài liệu được mở, Office đánh giá nguồn gốc, trạng thái tin cậy và chính sách VBA. Trạng thái Protected View và antivirus được kiểm tra độc lập trong môi trường thực.</p>
+            </div>
+          </details>
+
+          <details class="concept-detail">
+            <summary>Nguy cơ chia sẻ lại dưới góc độ khái niệm quản trị</summary>
+            <div class="detail-content">
+              <p>Trên mạng xã hội và nhóm chat, thao tác đăng lại hoặc chia sẻ chéo sang nhiều nhóm cộng đồng làm gia tăng phạm vi tiếp xúc khi có thêm người nhận, đồng thời gây khó khăn cho bộ phận ứng phó sự cố khi cần thu hồi bản sao tệp chưa kiểm chứng.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="ma-tran-vm" class="slide-panel" aria-labelledby="tieu-de-ma-tran">
+      <div class="panel-head">
+        <h2 id="tieu-de-ma-tran">4. Thiết kế Ma trận Ca Kiểm thử trong Máy ảo Cô lập (Handoff Lần 2)</h2>
+        <span class="tag-pill">Trạng thái: Chưa chạy VM</span>
+      </div>
+
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Bảng ca thử trên máy ảo, có thể cuộn ngang">
+        <table class="lab-matrix">
+          <thead>
+            <tr>
+              <th scope="col">Mã ca</th>
+              <th scope="col">Tình huống mô phỏng (Thiết kế trong VM cô lập)</th>
+              <th scope="col">Kết quả dự kiến (Theo cơ chế phòng vệ)</th>
+              <th scope="col">Quan sát thật</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="code-token">E1 / S1</span></td>
+              <td>Đặt mẫu tài liệu minh họa gắn nhãn nguồn ngoài tương ứng kịch bản kênh thư điện tử (<span class="code-token">E1</span>) và mạng xã hội (<span class="code-token">S1</span>) trong VM ngắt mạng hoàn toàn.</td>
+              <td>Office nhận diện dấu nguồn gốc ngoài, mở ở chế độ Protected View và không tự động chạy bất kỳ đoạn mã nào khi chỉ xem tệp.</td>
+              <td><span class="status-pending">Chưa chạy ca VM</span></td>
+            </tr>
+            <tr>
+              <td><span class="code-token">T0</span></td>
+              <td>Ca đối chứng chuẩn: Mở tệp bảng tính <span class="code-token">.xlsx</span> chỉ chứa dữ liệu tĩnh, không có cấu trúc lưu trữ dự án VBA.</td>
+              <td>Tệp mở bình thường phục vụ công việc, không phát sinh cảnh báo macro, chứng minh định dạng thuần dữ liệu loại bỏ bề mặt rủi ro VBA.</td>
+              <td><span class="status-pending">Chưa chạy ca VM</span></td>
+            </tr>
+            <tr>
+              <td><span class="code-token">T1</span></td>
+              <td>Mở tệp mẫu chứa macro lành tính nhưng không có chữ ký số hợp lệ dưới cấu hình chính sách bảo mật mặc định của Office.</td>
+              <td>Trust Center chặn thực thi macro; tác vụ bên trong không được phép chạy, bảo toàn trạng thái dữ liệu ban đầu của bảng tính.</td>
+              <td><span class="status-pending">Chưa chạy ca VM</span></td>
+            </tr>
+            <tr>
+              <td><span class="code-token">T2</span></td>
+              <td>Mẫu macro lành tính đã ký số, kiểm thử trong điều kiện <strong>phụ thuộc nhà phát hành được phê duyệt</strong> trong chính sách tổ chức và người kiểm thử kích hoạt thủ công có kiểm soát.</td>
+              <td>Chỉ khi chứng thư nhà phát hành nằm trong danh sách tin cậy và được gọi thủ công, macro đối chứng mới ghi đúng chuỗi tĩnh <span class="code-token">MACRO_DEMO_OK</span> tại ô <span class="code-token">KIEMTHU!B2</span>.</td>
+              <td><span class="status-pending">Chưa chạy ca VM</span></td>
+            </tr>
+            <tr>
+              <td><span class="code-token">U1</span></td>
+              <td>Kiểm tra trạng thái dịch vụ phòng vệ Microsoft Defender, phiên bản định nghĩa nhận diện và tình trạng cài đặt bản vá hệ thống/Office trên máy ảo.</td>
+              <td>Xác nhận lớp phòng vệ nền tảng hoạt động đầy đủ và đồng bộ trước khi tiến hành đánh giá các điểm chặn ứng dụng.</td>
+              <td><span class="status-pending">Chưa chạy ca VM</span></td>
+            </tr>
+            <tr>
+              <td><span class="code-token">K1</span></td>
+              <td>Thử nghiệm tính năng mã hóa tài liệu Word bằng mật khẩu tích hợp sẵn trên tệp chứa dữ liệu giả định: đối chiếu lượt nhập đúng mật khẩu và lượt nhập sai mật khẩu.</td>
+              <td>Nhập đúng mật khẩu mở được nội dung dữ liệu giả; nhập sai mật khẩu bị từ chối giải mã hoàn toàn, minh chứng biện pháp bảo vệ tính bí mật (C).</td>
+              <td><span class="status-pending">Chưa chạy ca VM</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="rule-callout">
+        <strong>Nguyên tắc kỷ luật bằng chứng trong kiểm thử an toàn thông tin:</strong> Sự kiện <em>nhìn thấy tệp đính kèm</em> trong giao diện hoặc sự kiện <em>Office hiển thị thanh cảnh báo vàng/đỏ</em> chỉ phản ánh cơ chế nhận diện và cảnh báo giao diện — <strong>tuyệt đối không được suy ra rằng mã macro đã thực thi</strong>. Trong thiết kế ca <span class="code-token">T2</span>, bằng chứng thực thi hợp lệ duy nhất (khi ca VM thực sự được chạy dưới nhà phát hành đã phê duyệt) là sự thay đổi trạng thái xác định <span class="code-token">MACRO_DEMO_OK</span> tại đúng địa chỉ ô <span class="code-token">KIEMTHU!B2</span>.
+      </div>
+    </section>
+
+    <section id="ket-luan" class="slide-panel" aria-labelledby="tieu-de-ket-luan">
+      <div class="panel-head">
+        <h2 id="tieu-de-ket-luan">5. Kết luận Học thuật và Khuyến nghị Phòng vệ Tổ chức</h2>
+        <span class="tag-pill">Tổng hợp Phòng vệ (#ket-luan)</span>
+      </div>
+
+      <div class="grid-two">
+        <article class="mini-card">
+          <h3>Trọng tâm Kỹ thuật &amp; Chính sách</h3>
+          <ul>
+            <li>Ưu tiên sử dụng định dạng không chứa macro (<span class="code-token">.docx</span>, <span class="code-token">.xlsx</span> — đối chứng <span class="code-token">T0</span>) cho mọi luồng trao đổi tài liệu tiêu chuẩn qua thư điện tử và mạng xã hội.</li>
+            <li>Duy trì chính sách chặn mặc định đối với macro không ký số (<span class="code-token">T1</span>); chỉ cho phép vận hành macro nghiệp vụ thông qua chữ ký số gắn với nhà phát hành được quản trị viên phê duyệt chặt chẽ (<span class="code-token">T2</span>).</li>
+            <li>Kết hợp duy trì trình phòng vệ Defender &amp; bản vá (<span class="code-token">U1</span>) cùng mã hóa mật khẩu mạnh cho tài liệu cần bảo mật (<span class="code-token">K1</span>).</li>
+          </ul>
+        </article>
+
+        <article class="mini-card teal-top">
+          <h3>Trọng tâm Con người &amp; Ứng phó Sự cố</h3>
+          <ul>
+            <li>Thực hành xác minh ngoài kênh (out-of-band) khi gặp tệp định dạng động bất thường, không bị chi phối bởi ngữ cảnh quen thuộc trên nhóm trò chuyện.</li>
+            <li>Ngăn chặn thói quen chia sẻ lại hoặc chuyển tiếp tệp chưa kiểm chứng để cắt đứt rủi ro tin cậy bắc cầu trong nội bộ.</li>
+            <li>Khi nghi ngờ sự cố: cô lập tệp/máy trạm theo quy trình, báo cáo bộ phận chuyên trách, ghi nhận trung thực trạng thái quan sát thực tế và không tự ý mở thử tệp trên máy làm việc thật.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="deck-footer">
+    <span>Tài liệu trình chiếu tự chứa (HTML + CSS nội tuyến, không JavaScript, không kết nối ngoài) — Môn Kiểm thử An toàn Thông tin.</span>
+    <span><a href="#noi-dung-chinh" style="color: inherit; font-weight: 700;">Lên đầu trang</a></span>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,11 @@
+﻿========================================================================
+  M3.1 XAC MINH HAU KHOI PHUC VM TU SNAP_ISOLATED_CLEAN
+========================================================================
+Thoi diem (UTC+7)        : 2026-12-19 18:42:29 +07:00
+Snapshot da hoan nguyen  : SNAP_ISOLATED_CLEAN
+Thu muc nghi van con lai : False (Ky vong: False)
+Trang thai mang VM       : Ethernet0=Not Present
+Defender RealTime        : True | Signature=1.463.651.0
+Chinh sach VBA Excel     : VBAWarnings=2 | AccessVBOM=0
+Ket luan dien tap M3.1   : DAT - May ao da tro ve trang thai sach va co lap
+========================================================================

@@ -1,0 +1,28 @@
+﻿========================================================================
+  PROCESS MONITOR TRACE SUMMARY - T1 (macro-demo.xlsm)
+========================================================================
+Thoi diem xuat (UTC+7) : 2026-12-19 18:37:51 +07:00
+Bo loc                 : Process Name = EXCEL.EXE
+Tong su kien trace     : 238760
+Su kien EXCEL.EXE      : 62161
+Su kien loc (mau+VBA)  : 1029
+  - Doc/Mo tep mau     : 144
+  - Doc Security/VBA   : 551
+  - Tham chieu VBE7    : 68
+------------------------------------------------------------------------
+Tieu bieu (Time | Operation | Result | Path):
+18:37:23.7553474 | Process Start  | SUCCESS  | 
+18:37:24.2227516 | RegOpenKey     | SUCCESS  | HKCU\Software\Microsoft\Office\16.0\Excel\Security
+18:37:24.2227650 | RegSetInfoKey  | SUCCESS  | HKCU\SOFTWARE\Microsoft\Office\16.0\Excel\Security
+18:37:24.2227953 | RegCloseKey    | SUCCESS  | HKCU\SOFTWARE\Microsoft\Office\16.0\Excel\Security
+18:37:25.2652304 | RegQueryValue  | SUCCESS  | ...fice\16.0\Common\Identity\TrustedSiteUrlForUserAgentVersionInfo
+18:37:26.1451107 | RegOpenKey     | SUCCESS  | HKCU\Software\Microsoft\SystemCertificates\TrustedPeople
+18:37:26.1451468 | RegSetInfoKey  | SUCCESS  | HKCU\SOFTWARE\Microsoft\SystemCertificates\TrustedPeople
+18:37:26.1452212 | RegCloseKey    | SUCCESS  | HKCU\SOFTWARE\Microsoft\SystemCertificates\TrustedPeople
+18:37:26.1456717 | RegOpenKey     | SUCCESS  | HKCU\Software\Microsoft\SystemCertificates\TrustedPeople
+18:37:26.1456979 | RegSetInfoKey  | SUCCESS  | HKCU\SOFTWARE\Microsoft\SystemCertificates\TrustedPeople
+18:37:26.1458432 | RegOpenKey     | SUCCESS  | HKCU\Software\Microsoft\SystemCertificates\TrustedPeople
+18:37:26.1458700 | RegSetInfoKey  | SUCCESS  | HKCU\SOFTWARE\Microsoft\SystemCertificates\TrustedPeople
+18:37:26.1459346 | RegOpenKey     | SUCCESS  | ...oftware\Microsoft\SystemCertificates\TrustedPeople\Certificates
+18:37:26.1459713 | RegSetInfoKey  | SUCCESS  | ...OFTWARE\Microsoft\SystemCertificates\TrustedPeople\Certificates
+========================================================================
